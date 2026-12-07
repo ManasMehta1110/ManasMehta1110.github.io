@@ -1,6 +1,19 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // email links: open the mail app AND copy the address, since many laptops have no mail app set up
+  var toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast);
+  var tt;
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var addr = a.getAttribute('href').slice(7).split('?')[0];
+      function say(msg) { toast.innerHTML = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 3200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(function () { say('<b>✓</b> Copied ' + addr + ', opening your mail app'); }, function () { say('Email: ' + addr); });
+      } else say('Email: ' + addr);
+    });
+  });
+
   // fade sections in as they scroll into view
   var els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {

@@ -171,6 +171,16 @@ section{padding:120px 0 0}
 .contact .lede{margin-top:18px}
 .contact .cta{margin-top:0;justify-content:flex-end}
 
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 0}
+.facts div{padding:12px 14px;border-radius:12px;background:rgba(7,8,12,.45);border:1px solid var(--line)}
+.facts dt{font:600 .68rem/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+.facts dd{margin:6px 0 0;font-size:.92rem;color:var(--ink);font-weight:600}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:100;pointer-events:none;
+  padding:12px 18px;border-radius:12px;background:#151824;border:1px solid rgba(167,139,250,.4);color:var(--ink);font-size:.92rem;
+  box-shadow:0 20px 60px -20px rgba(0,0,0,.8);transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast b{color:var(--good)}
+
 /* tables, code, figures */
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card);margin:0}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
@@ -209,6 +219,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .navlinks a:not(.keep){display:none}
   .hero{padding-top:56px}
   .stats{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}
   .panel{padding:16px}
   .dots{gap:2px}
   .paper{grid-template-columns:1fr;gap:4px}
