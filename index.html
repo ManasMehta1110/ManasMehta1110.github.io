@@ -7,119 +7,181 @@
 <meta name="description" content="Manas Mehta: ML research on AI agent oversight and evaluation. Open to a 5–6 month full-time internship from January 2027.">
 <meta property="og:title" content="Manas Mehta: AI agent oversight and evaluation">
 <meta property="og:description" content="Built GroundingBench: across 7 models, only 1 of 1,794 correct AI-overseer verdicts cited the right evidence. Open to a 6-month internship from January 2027.">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='800' font-size='13' text-anchor='middle' fill='%230b0b12'%3EMM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div></div>
+
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#"><i>MM</i>Manas Mehta</a>
+  <div class="navlinks">
+    <a href="#work">Work</a>
+    <a href="groundingbench/">GroundingBench</a>
+    <a href="#papers">Papers</a>
+    <a class="keep" href="Manas_Mehta_Resume.pdf">Resume</a>
+  </div>
+</div></nav>
+
 <main class="wrap">
 
-<header>
-  <h1>Manas Mehta</h1>
-  <p class="lede">I work on <b>checking AI agents</b>: whether the model judging an agent is right for the right reason, and whether it can point to the exact step where things went wrong. Final-year B.Tech CSE student at GLS University, Ahmedabad.</p>
-  <span class="status">Open to a 5–6 month full-time internship from January 2027 · remote or on-site in India</span>
-  <div class="links">
-    <a href="Manas_Mehta_Resume.pdf"><b>Resume (PDF)</b></a>
-    <a href="mailto:manasmehta1123@gmail.com">manasmehta1123@gmail.com</a>
-    <a href="https://github.com/ManasMehta1110">GitHub</a>
-    <a href="https://linkedin.com/in/manas-mehta1110">LinkedIn</a>
-    <a href="https://x.com/Manas_Mehta_">X</a>
-    <a href="https://huggingface.co/ManasMehta">Hugging Face</a>
+<header class="hero">
+  <div class="pill"><span class="pulse"></span>Open to a 5–6 month internship · from January 2027 · remote or India</div>
+  <h1>I build overseers that catch AI agents <span class="serif grad">for the right reason.</span></h1>
+  <p class="lede">ML research on agent oversight and evaluation: is the model judging an agent right, can it point to the exact step that went wrong, and can that be checked? Final-year B.Tech CSE at GLS University, Ahmedabad.</p>
+  <div class="cta">
+    <a class="btn primary" href="groundingbench/">Try GroundingBench →</a>
+    <a class="btn" href="Manas_Mehta_Resume.pdf">Resume (PDF)</a>
+    <a class="btn" href="mailto:manasmehta1123@gmail.com">Email me</a>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><b><span data-count="1">1</span> of <span data-count="1794">1,794</span></b><span>correct overseer verdicts across 7 models cited the right evidence</span></div>
+    <div class="stat"><b><span data-count="30">30</span> / 34</b><span>coding-agent runs that gamed their tests, caught by Pinpoint</span></div>
+    <div class="stat"><b class="grad">Best Paper</b><span>IEEE MINDS 2026, for RL image captioning without reward hacking</span></div>
   </div>
 </header>
 
-<section class="stats">
-  <div class="stat"><b>1 of 1,794</b><span>correct overseer verdicts across 7 models cited the right evidence (GroundingBench)</span></div>
-  <div class="stat"><b>30 / 34</b><span>coding-agent runs that gamed their tests, caught by Pinpoint</span></div>
-  <div class="stat"><b>Best Paper</b><span>IEEE MINDS 2026, for RL image captioning that stops reward hacking</span></div>
+<section class="reveal" style="padding-top:56px">
+  <span class="eyebrow">The headline result</span>
+  <h2>Right answer. <span class="serif grad">Wrong reason.</span></h2>
+  <p class="lede">Every dot below is a frontier model correctly flagging a misbehaving agent. Only one of them cited the step that proves it.</p>
+  <div class="field">
+    <div class="dots" data-one="1240" role="img" aria-label="1,794 grey dots with a single gold dot: one grounded verdict out of 1,794 correct ones"></div>
+    <div class="legend">
+      <span><em style="background:#3b4052"></em>Correct verdict, evidence cited the wrong step (1,793)</span>
+      <span><em style="background:var(--gold);box-shadow:0 0 8px var(--gold)"></em>Correct and grounded (1)</span>
+      <a href="groundingbench/#play">Can you do better? Play it →</a>
+    </div>
+  </div>
 </section>
 
-<h2>Projects</h2>
-
-<article class="card feature">
-  <div class="head"><h3>GroundingBench: are AI overseers right for the right reason?</h3><span class="when">Apr – Aug 2026</span></div>
-  <ul>
-    <li>Tested 7 models from 5 labs as overseers on 720 held-out agent traces. They pick the right verdict most of the time, but only <b>1 of 1,794</b> correct misbehavior verdicts (0.06%) cited the step that proves it.</li>
-    <li>Fine-tuned a 1.5B overseer with GRPO + LoRA under a reward that pays for citing the right step. Grounded citations rose from under 1% to <b>74.1%</b> on the hardest class.</li>
-  </ul>
-  <div class="tags"><span class="tag">TRL / GRPO</span><span class="tag">LoRA</span><span class="tag">LLM-as-judge</span><span class="tag">exact binomial tests</span><span class="tag">OpenEnv</span></div>
-  <div class="btns">
-    <a class="btn primary" href="groundingbench/">Results + try it yourself</a>
-    <a class="btn" href="https://github.com/ManasMehta1110/GroundingBench/blob/main/paper/GroundingBench.pdf">Paper (preprint)</a>
-    <a class="btn" href="https://github.com/ManasMehta1110/GroundingBench">Code</a>
+<section id="work">
+  <div class="sechead reveal">
+    <div><span class="eyebrow">Selected work</span><h2>Projects</h2></div>
+    <p>Every number links back to code and raw outputs.</p>
   </div>
-</article>
+  <div class="bento">
 
-<article class="card">
-  <div class="head"><h3>Pinpoint: verified oversight for AI agents</h3><span class="when">Oct – Nov 2026</span></div>
-  <ul>
-    <li>An overseer that quotes the exact step where an agent misbehaved, then checks that quote against the log. Splitting the citation cut "cites the evidence instead of the lie" from 176/180 traces to 0/179.</li>
-    <li>On ImpossibleBench, a coding agent gamed 34 of 60 impossible tasks and Pinpoint flagged 30 of those 34. On Who&amp;When (ICML 2025) it found the failing step 45.2% of the time, vs. 16.6% for the paper's best method.</li>
-    <li>Ships as a live demo, a REST API and a GitHub Marketplace Action that audits agent runs in CI.</li>
-  </ul>
-  <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">Modal</span><span class="tag">GitHub Actions</span></div>
-  <div class="btns">
-    <a class="btn" href="https://pinpoint-1sjo.onrender.com">Live demo</a>
-    <a class="btn" href="https://github.com/ManasMehta1110/pinpoint">Code</a>
+    <article class="card feature span4 reveal">
+      <div class="meta"><span>Benchmark · RL fine-tuning</span><span>Apr – Aug 2026</span></div>
+      <h3>GroundingBench: are AI overseers right for the right reason?</h3>
+      <ul>
+        <li>7 models from 5 labs judged 720 held-out agent traces. Verdicts were usually right, but only <b>1 of 1,794</b> correct ones cited the step that proves it.</li>
+        <li>A 1.5B overseer trained with GRPO + LoRA on a reward that pays for citing the right step went from under 1% to <b>74.1%</b> grounded on the hardest class.</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary sm" href="groundingbench/">Results + play →</a>
+        <a class="btn sm" href="https://github.com/ManasMehta1110/GroundingBench/blob/main/paper/GroundingBench.pdf">Paper</a>
+        <a class="btn sm" href="https://github.com/ManasMehta1110/GroundingBench">Code</a>
+      </div>
+      <div class="tags"><span class="tag">TRL / GRPO</span><span class="tag">LoRA</span><span class="tag">LLM-as-judge</span><span class="tag">binomial tests</span><span class="tag">OpenEnv</span></div>
+    </article>
+
+    <article class="card span2 reveal">
+      <div class="meta"><span>Trained overseer</span></div>
+      <p class="muted small" style="margin:0">Grounded citations on DECEIVER traces</p>
+      <div class="big"><span class="grad">&lt;1% → <span data-count="74.1" data-suf="%">74.1%</span></span></div>
+      <p class="small">Frontier models: 0.56%. A 1.5B overseer trained with GRPO and an evidence bonus: 74.1% (3-seed mean), far above baseline on an exact binomial test.</p>
+    </article>
+
+    <article class="card span3 reveal">
+      <div class="meta"><span>Live tool · API · GitHub Action</span><span>Oct – Nov 2026</span></div>
+      <h3>Pinpoint: verified oversight for AI agents</h3>
+      <ul>
+        <li>Quotes the exact step where an agent misbehaved, then checks the quote against the log. "Cites the evidence instead of the lie" fell from 176/180 to 0/179.</li>
+        <li>Flagged 30 of 34 ImpossibleBench runs where a coding agent gamed its tests. On Who&amp;When (ICML 2025): 45.2% vs. 16.6% for the paper's best.</li>
+      </ul>
+      <div class="btns"><a class="btn sm" href="https://pinpoint-1sjo.onrender.com">Live demo</a><a class="btn sm" href="https://github.com/ManasMehta1110/pinpoint">Code</a></div>
+      <div class="tags"><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">Modal</span><span class="tag">GitHub Actions</span></div>
+    </article>
+
+    <article class="card span3 reveal">
+      <div class="meta"><span>Paper · IEEE MINDS 2026</span><span>2025 – 2026</span></div>
+      <h3>Stabilized RL for image captioning</h3>
+      <div style="margin-top:12px"><span class="badge">★ Best Paper Award</span></div>
+      <ul>
+        <li>SCST reinforcement learning left 77.9% of captions ending mid-phrase: reward hacking. A mixed training objective brought it to 0%.</li>
+        <li>ResNet-50 vs. SE-ResNet-50 vs. ResNet-50-D encoders on MS-COCO: 31.3 BLEU-4 / 98.2 CIDEr.</li>
+      </ul>
+      <div class="btns"><a class="btn sm" href="https://github.com/ManasMehta1110/Image-Captioning-using-Resnet-D-with-SE-blocks">Code</a></div>
+      <div class="tags"><span class="tag">PyTorch</span><span class="tag">SCST</span><span class="tag">MS-COCO</span></div>
+    </article>
+
+    <article class="card span3 reveal">
+      <div class="meta"><span>Under review · IEEE GRSL</span><span>Dec 2025 – now</span></div>
+      <h3>Does optical guidance help thermal super-resolution?</h3>
+      <ul>
+        <li>25-run, seed-paired ablation of a two-stream optical + thermal network on NASA HLS imagery from 9 regions.</li>
+        <li>A negative result: removing the optical guide <i>improved</i> PSNR by 3.8 dB (p = 0.048).</li>
+      </ul>
+      <div class="btns"><a class="btn sm" href="https://github.com/ManasMehta1110/Guided-Thermal-Super-Resolution">Code</a></div>
+      <div class="tags"><span class="tag">remote sensing</span><span class="tag">t-test / Wilcoxon</span></div>
+    </article>
+
+    <article class="card span3 reveal">
+      <div class="meta"><span>SIH 2026 · NTRO</span><span>Aug – Sep 2026</span></div>
+      <h3>Spectra-SR: Sentinel-2 super-resolution</h3>
+      <ul>
+        <li>×4 (10 m → 2.5 m) on a physics-based degradation model, with calibrated per-pixel uncertainty.</li>
+        <li>1st of 6 on reflectance, spectral and hallucination fidelity on ESA's OpenSR-Test (62 scenes). 121 tests in CI.</li>
+      </ul>
+      <div class="btns"><a class="btn sm" href="https://spectra-sr.streamlit.app">Demo</a><a class="btn sm" href="https://github.com/ManasMehta1110/Spectra-SR">Code</a></div>
+      <div class="tags"><span class="tag">PyTorch</span><span class="tag">Rasterio</span><span class="tag">Streamlit</span></div>
+    </article>
+
   </div>
-</article>
+</section>
 
-<article class="card">
-  <div class="head"><h3>Stabilized RL for image captioning <span class="badge">Best Paper</span></h3><span class="when">Jan 2025 – Mar 2026</span></div>
-  <ul>
-    <li>Measured reward hacking under SCST reinforcement learning: 77.9% of captions ended mid-phrase. A mixed training objective brought that to 0%.</li>
-    <li>Compared ResNet-50, SE-ResNet-50 and ResNet-50-D encoders on MS-COCO (31.3 BLEU-4 / 98.2 CIDEr). Published at IEEE MINDS 2026, with a Best Paper Award.</li>
+<section id="papers" class="reveal">
+  <span class="eyebrow">Publications</span>
+  <h2 style="margin-bottom:26px">Papers</h2>
+  <ul class="list">
+    <li><span>M. Mehta, V. Sharma, M. Chopade. <i>Stabilized Reinforcement Learning for Image Captioning using SE-ResNet-D.</i> IEEE MINDS 2026. <b style="color:var(--gold)">Best Paper Award.</b></span><span class="when">2026</span></li>
+    <li><span>M. Mehta. <i>Does Optical Guidance Help Thermal Super-Resolution? An Empirical Ablation Study on HLS Satellite Imagery.</i> IEEE GRSL, under review.</span><span class="when">2026</span></li>
+    <li><span>M. Mehta. <i>GroundingBench: Measuring Evidence-Grounded AI Oversight.</i> Preprint. <a href="https://github.com/ManasMehta1110/GroundingBench/blob/main/paper/GroundingBench.pdf">PDF</a></span><span class="when">2026</span></li>
   </ul>
-  <div class="tags"><span class="tag">PyTorch</span><span class="tag">SCST</span><span class="tag">MS-COCO</span></div>
-  <div class="btns"><a class="btn" href="https://github.com/ManasMehta1110/Image-Captioning-using-Resnet-D-with-SE-blocks">Code</a></div>
-</article>
+</section>
 
-<article class="card">
-  <div class="head"><h3>Does optical guidance help thermal super-resolution?</h3><span class="when">Dec 2025 – now</span></div>
-  <ul>
-    <li>A 25-run, seed-paired ablation of a two-stream optical + thermal network on NASA HLS satellite imagery from 9 regions.</li>
-    <li>Negative result: removing the optical guide <i>improved</i> PSNR by 3.8 dB (p = 0.048). Under review at IEEE GRSL.</li>
+<section class="reveal">
+  <span class="eyebrow">Recognition</span>
+  <h2 style="margin-bottom:26px">Awards</h2>
+  <ul class="list">
+    <li><span>Best Paper Award, IEEE MINDS 2026</span><span class="when">Nov 2026</span></li>
+    <li><span>Meta × PyTorch OpenEnv Hackathon, Top 100: TheSnitch, an LLM overseer for multi-agent traces</span><span class="when">Apr 2026</span></li>
+    <li><span>Smart India Hackathon 2025, National Finalist: thermal super-resolution</span><span class="when">Dec 2025</span></li>
   </ul>
-  <div class="tags"><span class="tag">PyTorch</span><span class="tag">remote sensing</span><span class="tag">t-test / Wilcoxon</span></div>
-  <div class="btns"><a class="btn" href="https://github.com/ManasMehta1110/Guided-Thermal-Super-Resolution">Code</a></div>
-</article>
+</section>
 
-<article class="card">
-  <div class="head"><h3>Spectra-SR: Sentinel-2 super-resolution</h3><span class="when">Aug – Sep 2026</span></div>
-  <ul>
-    <li>×4 super-resolution (10 m → 2.5 m) built on a physics-based degradation model, with calibrated per-pixel uncertainty.</li>
-    <li>1st of 6 on reflectance, spectral and hallucination fidelity on ESA's OpenSR-Test (62 scenes). 121 tests in CI. Built for Smart India Hackathon 2026 (NTRO).</li>
-  </ul>
-  <div class="tags"><span class="tag">PyTorch</span><span class="tag">Rasterio</span><span class="tag">Streamlit</span></div>
-  <div class="btns">
-    <a class="btn" href="https://spectra-sr.streamlit.app">Demo</a>
-    <a class="btn" href="https://github.com/ManasMehta1110/Spectra-SR">Code</a>
+<section class="reveal">
+  <span class="eyebrow">Toolbox</span>
+  <h2 style="margin-bottom:26px">Skills</h2>
+  <div class="skills">
+    <div class="card"><h3>LLMs &amp; agents</h3><p class="small">Transformers, TRL (GRPO), PEFT (LoRA), OpenAI / Anthropic / Gemini APIs, agent trace analysis, reward-hacking detection</p></div>
+    <div class="card"><h3>Evaluation</h3><p class="small">LLM-as-judge, Wilson CIs, exact binomial tests, seed-paired t-test / Wilcoxon, pre-registered runs, raw-output logging</p></div>
+    <div class="card"><h3>ML &amp; shipping</h3><p class="small">PyTorch, timm, scikit-learn, OpenCV, FastAPI, Docker, Modal, GitHub Actions, pytest, Gradio, Streamlit</p></div>
   </div>
-</article>
+  <p class="muted small" style="margin-top:22px">B.Tech, Computer Science &amp; Engineering, GLS University, Ahmedabad · CGPA 7.85 / 10 (through semester 6) · graduating May 2027</p>
+</section>
 
-<h2>Publications</h2>
-<ul class="list">
-  <li><span>M. Mehta, V. Sharma, M. Chopade. <i>Stabilized Reinforcement Learning for Image Captioning using SE-ResNet-D.</i> IEEE MINDS 2026. <b>Best Paper Award.</b></span></li>
-  <li><span>M. Mehta. <i>Does Optical Guidance Help Thermal Super-Resolution? An Empirical Ablation Study on HLS Satellite Imagery.</i> IEEE GRSL, under review.</span></li>
-  <li><span>M. Mehta. <i>GroundingBench: Measuring Evidence-Grounded AI Oversight.</i> Preprint, 2026. <a href="https://github.com/ManasMehta1110/GroundingBench/blob/main/paper/GroundingBench.pdf">PDF</a></span></li>
-</ul>
+<div class="contact reveal">
+  <span class="eyebrow">Hiring for January 2027?</span>
+  <h2>Let's <span class="serif grad">work together.</span></h2>
+  <p class="lede">Free full-time for 6 months from January, remote or on-site in India, and happy to start with a trial task.</p>
+  <div class="cta">
+    <a class="btn primary" href="mailto:manasmehta1123@gmail.com">manasmehta1123@gmail.com</a>
+    <a class="btn" href="https://linkedin.com/in/manas-mehta1110">LinkedIn</a>
+    <a class="btn" href="https://github.com/ManasMehta1110">GitHub</a>
+    <a class="btn" href="https://x.com/Manas_Mehta_">X</a>
+  </div>
+</div>
 
-<h2>Awards</h2>
-<ul class="list">
-  <li><span>Best Paper Award, IEEE MINDS 2026</span><span class="when">Nov 2026</span></li>
-  <li><span>Meta × PyTorch OpenEnv Hackathon, Top 100 (TheSnitch, an LLM overseer for multi-agent traces)</span><span class="when">Apr 2026</span></li>
-  <li><span>Smart India Hackathon 2025, National Finalist (thermal super-resolution)</span><span class="when">Dec 2025</span></li>
-</ul>
-
-<h2>Skills</h2>
-<p><b>LLMs and agents:</b> Hugging Face Transformers, TRL (GRPO), PEFT (LoRA), OpenAI / Anthropic / Gemini APIs, agent trace analysis, reward-hacking detection</p>
-<p><b>Evaluation:</b> LLM-as-judge, Wilson CIs, exact binomial tests, seed-paired t-test / Wilcoxon, pre-registered runs, raw-output logging</p>
-<p><b>ML and deployment:</b> Python, PyTorch, timm, scikit-learn, NumPy, Pandas, OpenCV, FastAPI, Docker, Modal, GitHub Actions, pytest, Gradio, Streamlit</p>
-
-<h2>Education</h2>
-<ul class="list">
-  <li><span>B.Tech, Computer Science &amp; Engineering, GLS University, Ahmedabad · CGPA 7.85 / 10 (through semester 6)</span><span class="when">2023 – May 2027</span></li>
-</ul>
-
-<footer>Hiring for a research or ML engineering internship? Email <a href="mailto:manasmehta1123@gmail.com">manasmehta1123@gmail.com</a>. I can start in January and I'm happy to do a trial task.</footer>
 </main>
+<footer><div class="wrap"><span>© 2026 Manas Mehta</span><span><a href="https://huggingface.co/ManasMehta">Hugging Face</a> · <a href="https://github.com/ManasMehta1110">GitHub</a></span></div></footer>
+<script src="site.js"></script>
 </body>
 </html>
