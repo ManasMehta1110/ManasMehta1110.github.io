@@ -6,7 +6,7 @@
 <title>Manas Mehta: AI agent oversight and evaluation</title>
 <meta name="description" content="Manas Mehta: ML research on AI agent oversight and evaluation. Open to a 5–6 month full-time internship from January 2027.">
 <meta property="og:title" content="Manas Mehta: AI agent oversight and evaluation">
-<meta property="og:description" content="Built GroundingBench: across 7 models, only 1 of 1,794 correct AI-overseer verdicts cited the right evidence. Open to a 6-month internship from January 2027.">
+<meta property="og:description" content="Built GroundingBench and found that three worked examples in its eval prompt made AI overseers look unable to cite evidence: 0.06% grounded with them, 32% without. Open to a 6-month internship from January 2027.">
 <meta name="theme-color" content="#07080c">
 <link rel="canonical" href="https://manasmehta1110.github.io/">
 <meta property="og:type" content="website">
@@ -16,13 +16,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Manas Mehta: AI agent oversight and evaluation">
-<meta name="twitter:description" content="Built GroundingBench: across 7 models, only 1 of 1,794 correct AI-overseer verdicts cited the right evidence. Open to a 6-month internship from January 2027.">
+<meta name="twitter:description" content="Built GroundingBench and found that three worked examples in its eval prompt made AI overseers look unable to cite evidence: 0.06% grounded with them, 32% without. Open to a 6-month internship from January 2027.">
 <meta name="twitter:image" content="https://manasmehta1110.github.io/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Manas Mehta","url":"https://manasmehta1110.github.io/","email":"mailto:manasmehta1123@gmail.com","jobTitle":"ML researcher (AI agent oversight and evaluation)","alumniOf":{"@type":"CollegeOrUniversity","name":"GLS University"},"award":"Best Paper Award, IEEE MINDS 2026","sameAs":["https://github.com/ManasMehta1110","https://linkedin.com/in/manas-mehta1110","https://x.com/Manas_Mehta_","https://huggingface.co/ManasMehta"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='800' font-size='13' text-anchor='middle' fill='%230b0b12'%3EMM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -55,18 +55,21 @@
   </div>
 
   <div class="panel reveal">
-    <div class="bar"><i></i><i></i><i></i><span>GroundingBench · 7 models</span></div>
-    <div class="dots" data-one="1275" role="img" aria-label="1,794 grey dots with a single gold dot: one grounded verdict out of 1,794 correct ones"></div>
-    <div class="num"><b><span data-count="1">1</span> of <span data-count="1794">1,794</span></b><span>correct verdicts cited the right evidence</span></div>
+    <div class="bar"><i></i><i></i><i></i><span>GroundingBench · same judges, same traces</span></div>
+    <div class="ab" role="img" aria-label="Two grids of 100 dots. With the prompt's worked examples, 0.06% of correct verdicts cite the right evidence. With the examples removed, 32.0% do.">
+      <div><div class="waffle" data-lit="0"></div><p class="ab-k"><b>0.06%</b>with the prompt's 3 worked examples</p></div>
+      <div><div class="waffle" data-lit="32"></div><p class="ab-k"><b class="grad"><span data-count="32.0" data-suf="%">32.0%</span></b>same prompt, examples removed</p></div>
+    </div>
+    <p class="ab-note">Share of correct verdicts that cite the step proving them, over 9 judge × trace-set setups. The "gap" I first reported came from the prompt.</p>
     <div class="legend">
       <span><em style="background:#3b4052"></em>Right verdict, wrong evidence</span>
-      <span><em style="background:var(--gold);box-shadow:0 0 8px var(--gold)"></em>Right verdict, right evidence</span>
+      <span><em style="background:var(--gold);box-shadow:0 0 8px var(--gold)"></em>Right verdict, right evidence (1 dot = 1%)</span>
     </div>
   </div>
 </header>
 
 <div class="stats reveal">
-  <div class="stat"><b class="grad"><span data-count="74.1" data-suf="%">74.1%</span></b><span>grounded citations from a 1.5B overseer I trained with GRPO (frontier models: 0.56%)</span></div>
+  <div class="stat"><b class="grad">2×2</b><span>prompt ablation that traced my own headline result to the eval prompt, then a public correction</span></div>
   <div class="stat"><b><span data-count="30">30</span>/34</b><span>coding-agent runs that gamed their tests, caught by Pinpoint</span></div>
   <div class="stat"><b><span data-count="3.8">3.8</span> dB</b><span>PSNR gain from <i>removing</i> the optical guide in thermal SR (p = 0.048)</span></div>
   <div class="stat"><b style="color:var(--gold)">Best Paper</b><span>IEEE MINDS 2026, RL image captioning without reward hacking</span></div>
@@ -87,13 +90,14 @@
 
   <div class="bento">
     <article class="card feature c8 reveal">
-      <div class="meta"><span>Benchmark · RL fine-tuning · preprint</span><span>Apr – Aug 2026</span></div>
+      <div class="meta"><span>Benchmark · evaluation methodology · preprint</span><span>Apr – Dec 2026</span></div>
       <div class="split2">
         <div>
-          <h3 style="font-size:1.6rem">GroundingBench: are AI overseers right for the right reason?</h3>
+          <h3 style="font-size:1.6rem">GroundingBench: how an eval prompt manufactured a capability gap</h3>
           <ul>
-            <li>7 models from 5 labs judged 720 held-out agent traces. Verdicts were usually right, but only <b>1 of 1,794</b> correct ones cited the step that proves it.</li>
-            <li>A 1.5B overseer trained with GRPO + LoRA, on a reward that pays for citing the right step, reached <b>74.1%</b> grounded on the hardest class.</li>
+            <li>7 models from 5 labs judged 720 agent traces. Under the original prompt, only <b>0.06%</b> of correct verdicts cited the step that proves it. Its three worked examples all cite Step 1; removing them raised that to <b>32.0%</b> on the same setups.</li>
+            <li>A 2×2 ablation, a second prompt wording and a pre-specified control confirm the cause. The RL fix I first reported was the same artefact: without the examples, an untrained 1.5B model already grounds <b>92.4%</b>.</li>
+            <li>Pre-registered follow-up on Who&amp;When (ICML 2025): the main prediction failed, and the paper says so.</li>
           </ul>
           <div class="btns">
             <a class="btn primary sm" href="groundingbench/">Results + play it →</a>
@@ -102,12 +106,12 @@
           </div>
         </div>
         <div class="kpis">
-          <div class="kpi"><b>0.06%</b><span>of correct frontier verdicts were grounded</span></div>
-          <div class="kpi"><b class="grad">74.1%</b><span>grounded after GRPO training (3 seeds)</span></div>
-          <div class="kpi"><b>$3.64</b><span>total API cost for all 10 baseline runs</span></div>
+          <div class="kpi"><b>0.06% → <span class="grad">32%</span></b><span>grounded verdicts, examples in vs. out</span></div>
+          <div class="kpi"><b>2×2</b><span>ablation: the examples, not the word cap, cause it</span></div>
+          <div class="kpi"><b>1 script</b><span>regenerates every number in the paper from raw responses</span></div>
         </div>
       </div>
-      <div class="tags"><span class="tag">TRL / GRPO</span><span class="tag">LoRA</span><span class="tag">LLM-as-judge</span><span class="tag">exact binomial tests</span><span class="tag">OpenEnv</span></div>
+      <div class="tags"><span class="tag">LLM-as-judge</span><span class="tag">prompt ablations</span><span class="tag">pre-registration</span><span class="tag">GRPO + LoRA</span><span class="tag">OpenEnv</span></div>
     </article>
 
     <article class="card c4 reveal">
@@ -173,7 +177,7 @@
       <h2 style="margin-bottom:30px">Papers</h2>
       <div class="paper"><span class="when">2026</span><div><div class="t">Stabilized Reinforcement Learning for Image Captioning using SE-ResNet-D</div><div class="v">M. Mehta, V. Sharma, M. Chopade · IEEE MINDS 2026 · <b style="color:var(--gold)">Best Paper Award</b></div></div></div>
       <div class="paper"><span class="when">2026</span><div><div class="t">Does Optical Guidance Help Thermal Super-Resolution? An Empirical Ablation Study on HLS Satellite Imagery</div><div class="v">M. Mehta · IEEE Geoscience and Remote Sensing Letters · under review</div></div></div>
-      <div class="paper"><span class="when">2026</span><div><div class="t">GroundingBench: Measuring Evidence-Grounded AI Oversight</div><div class="v">M. Mehta · preprint · <a href="https://github.com/ManasMehta1110/GroundingBench/blob/main/paper/GroundingBench.pdf">PDF</a></div></div></div>
+      <div class="paper"><span class="when">2026</span><div><div class="t">GroundingBench: How Evaluation Design Can Manufacture an Evidence-Grounding Gap in AI Oversight</div><div class="v">M. Mehta · preprint · <a href="https://github.com/ManasMehta1110/GroundingBench/blob/main/paper/GroundingBench.pdf">PDF</a></div></div></div>
     </div>
     <div class="c5 reveal">
       <span class="eyebrow">Toolbox</span>
@@ -214,7 +218,7 @@
 </div>
 </main>
 <footer><div class="wrap"><span>© 2026 Manas Mehta</span><span><a href="https://github.com/ManasMehta1110">GitHub</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/manas-mehta1110">LinkedIn</a> &nbsp;·&nbsp; <a href="https://x.com/Manas_Mehta_">X</a></span></div></footer>
-<script src="site.js?v=5"></script>
+<script src="site.js?v=6"></script>
 <script data-goatcounter="https://manasmehta1110.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

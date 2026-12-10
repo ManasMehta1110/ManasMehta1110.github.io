@@ -34,7 +34,7 @@
     });
   });
 
-  // count numbers up when they appear: <b data-count="1794" data-sep=",">
+  // count numbers up when they appear: <span data-count="32.0" data-suf="%">
   function countUp(el) {
     var end = parseFloat(el.getAttribute('data-count')), dec = (el.getAttribute('data-count').split('.')[1] || '').length;
     var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
@@ -57,19 +57,18 @@
     nums.forEach(function (n) { io2.observe(n); });
   }
 
-  // 1,794 dots, one lit: the correct verdicts, and the single grounded one
-  document.querySelectorAll('.dots').forEach(function (box) {
-    var n = 1794, one = parseInt(box.getAttribute('data-one') || '1240', 10), html = '';
-    for (var i = 0; i < n; i++) html += i === one ? '<i class="one" title="The one grounded verdict: Gemini 3.6 Flash, DECEIVER trace"></i>' : '<i></i>';
+  // 100-dot grids, one dot per 1% of correct verdicts; data-lit dots turn gold (grounded)
+  document.querySelectorAll('.waffle').forEach(function (box) {
+    var lit = parseInt(box.getAttribute('data-lit') || '0', 10), html = '';
+    for (var i = 0; i < 100; i++) html += '<i></i>';
     box.innerHTML = html;
     function light() {
-      if (reduce) { box.classList.add('on', 'lit'); return; }
-      var dots = box.children, i = 0;
-      (function wave() {
-        for (var k = 0; k < 90 && i < n; k++, i++) dots[i].style.opacity = 1;
-        if (i < n) requestAnimationFrame(wave);
-        else setTimeout(function () { box.classList.add('on'); setTimeout(function () { box.classList.add('lit'); }, 500); }, 150);
-      })();
+      var dots = box.children;
+      box.classList.add('shown');
+      for (var j = 0; j < lit; j++) {
+        if (reduce) dots[j].classList.add('on');
+        else (function (d, t) { setTimeout(function () { d.classList.add('on'); }, t); })(dots[j], 500 + j * 35);
+      }
     }
     if ('IntersectionObserver' in window) {
       var io3 = new IntersectionObserver(function (entries) {
